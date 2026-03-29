@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "tree_id": "NCT00042354_v1",
+    "trial_id": "NCT00042354",
+    "trial_name": "Phase II Study of Clofarabine in Pediatric AML",
+    "version": "1.0",
+    "entity_count": 3
+  },
+  "root": {
+    "type": "DECISION",
+    "criterion": "age",
+    "operator": "<=",
+    "value": 21,
+    "min": null,
+    "max": null,
+    "unit": "years",
+    "priority": 1,
+    "description": "Patient age <= 21 years",
+    "on_pass": {
+      "type": "DECISION",
+      "criterion": "diagnosis",
+      "operator": "==",
+      "value": "AML",
+      "min": null,
+      "max": null,
+      "unit": null,
+      "priority": 2,
+      "description": "Primary diagnosis is AML",
+      "on_pass": {
+        "type": "DECISION",
+        "criterion": "bone_marrow_blasts",
+        "operator": ">=",
+        "value": 25,
+        "min": null,
+        "max": null,
+        "unit": "percent",
+        "priority": 3,
+        "description": "Bone marrow blasts >= 25%",
+        "on_pass": {
+          "type": "LEAF",
+          "result": "ELIGIBLE",
+          "message": "Patient meets all eligibility criteria"
+        },
+        "on_fail": {
+          "type": "LEAF",
+          "result": "NOT_ELIGIBLE",
+          "message": "Patient does not meet criterion: BONE_MARROW_BLASTS"
+        }
+      },
+      "on_fail": {
+        "type": "LEAF",
+        "result": "NOT_ELIGIBLE",
+        "message": "Patient does not meet criterion: DIAGNOSIS"
+      }
+    },
+    "on_fail": {
+      "type": "LEAF",
+      "result": "NOT_ELIGIBLE",
+      "message": "Patient does not meet criterion: AGE"
+    }
+  }
+}
